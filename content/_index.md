@@ -107,6 +107,10 @@ case_study:
   quote: "We would never have conducted this investigation without Iknaio."
   attribution: "Bavarian Central Office for the Prosecution of Cybercrime (ZCB)"
 
+news:
+  title: "News & updates"
+  link_text: "All insights"
+
 press:
   title: "As seen in"
 

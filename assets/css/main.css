@@ -1039,11 +1039,13 @@ hr {
   justify-content: center;
 }
 
-/* Left-aligned page hero (Packages), as in the Figma design. */
+/* Homepage hero: left-aligned headline, text and button, as in the Figma design. */
+.hero--home,
 .hero--left {
   text-align: left;
 }
 
+.hero--home .container,
 .hero--left .container {
   align-items: flex-start;
 }
@@ -4873,15 +4875,34 @@ html:not([data-theme="dark"]) .theme-dark-only,
   display: none !important;
 }
 
-/* Left-aligned page hero, kept at the end so it overrides the centred .hero-subtitle. */
+/* Homepage "News & updates": the three latest Insights cards (same card as /insights/). */
+.section-news .section-title {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.section-news-more {
+  margin-top: var(--spacing-2xl);
+  text-align: center;
+}
+
+/* Homepage hero, left-aligned as in the Figma design (kept at the end so it
+   overrides the centred .hero-subtitle and the mobile hero rules). */
+.hero--home .hero-subtitle,
 .hero--left .hero-subtitle {
   margin-left: 0;
   margin-right: 0;
   text-align: left;
 }
 
+.hero--home .hero-actions,
 .hero--left .hero-actions {
   justify-content: flex-start;
+}
+
+@media (max-width: 767px) {
+  .hero--home .hero-actions {
+    margin-left: 0;
+  }
 }
 
 /* ==========================================================================
@@ -5035,4 +5056,243 @@ html:not([data-theme="dark"]) .theme-dark-only,
   font-size: 32px;
   line-height: 1.2;
   letter-spacing: 0;
+}
+
+/* ==========================================================================
+   Layout: homepage background rhythm (Figma "Home 27/10/24")
+   Three colours instead of four, each change marks a new part of the page:
+   white hero -> grey tools header -> white products, services, compliance ->
+   grey Why -> one dark block (trust + case study) -> white news, press, CTA.
+   ========================================================================== */
+
+/* "Also for compliance teams…" continues the white Services block */
+.section-secondary-audience,
+[data-theme="dark"] .section-secondary-audience {
+  background: transparent;
+  padding-top: 0;
+}
+
+/* Why Iknaio gets the light-grey band, as "Why choose us" in Figma */
+.section-why {
+  background-color: #F4F4F4;
+}
+
+/* Trust strip and case study form one dark block in a single shade */
+.section-trust,
+.section-trust.section-dark {
+  background-color: var(--surface-dark);
+}
+
+.section-trust {
+  padding-bottom: 0;
+  display: flow-root; /* keep the last child's margin inside, so no light gap shows */
+}
+
+
+/* Closing call to action sits on white with the news and press sections */
+.section-cta,
+[data-theme="dark"] .section-cta {
+  background-color: transparent;
+}
+
+/* Dark mode: no near-black (#0E0E0E, off-brand) bands. The homepage product tabs bar and
+   the Platform tabs bar use the page colour, so dark mode only uses #1A1A1A (page) and
+   #2A2A2A (header band, dark block, cards). */
+[data-theme="dark"] .tools-tabs-bar,
+[data-theme="dark"] .platform-tabs {
+  background: var(--bg-dark);
+}
+
+/* Dark mode mirrors light mode: white sections turn dark (#1A1A1A), light-grey bands turn
+   dark grey (#2A2A2A), and the dark block (trust strip + case study) turns light. */
+[data-theme="dark"] .section-why {
+  background-color: var(--surface-dark);
+}
+
+[data-theme="dark"] .section-trust,
+[data-theme="dark"] .section-trust.section-dark,
+[data-theme="dark"] .section-case-study {
+  background-color: #F4F4F4;
+  color: #2A2A2A;
+}
+
+[data-theme="dark"] .section-trust .section-title,
+[data-theme="dark"] .section-trust .social-proof-stat,
+[data-theme="dark"] .section-case-study .section-title,
+[data-theme="dark"] .section-case-study .stat-number,
+[data-theme="dark"] .section-case-study .stat-label,
+[data-theme="dark"] .section-case-study .case-study-quote p,
+[data-theme="dark"] .section-case-study .case-study-quote cite,
+[data-theme="dark"] .section-case-study .case-study-link {
+  color: #2A2A2A; /* brand green text on a light surface fails contrast (1.7:1) */
+}
+
+/* Logos on the light block: same treatment as on white (no invert) */
+[data-theme="dark"] .section-trust .partner-logo {
+  filter: grayscale(100%);
+  opacity: 0.6;
+}
+
+[data-theme="dark"] .section-trust .partner-logo:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+/* Dark mode footer matches the header (#2A2A2A) instead of blending into the page */
+[data-theme="dark"] .footer {
+  background-color: var(--surface-dark);
+}
+
+/* Homepage hero composition from Figma ("Home 27/10/24", 1440px frame):
+   - about 435px (30.2vw) of white space below the button, where the path runs;
+   - the node sits 64.8% across and 243px (16.9vw) above the hero's bottom edge;
+   - the path is drawn large (node about 100px wide at 1440px), so it enters from below the
+     bottom-left edge and leaves through the right edge, partly out of frame.
+   The Lottie canvas is 1920x1080 with the node at 60.86% / 41.85%. At 130vw wide
+   (73.13vw tall): left = 64.8vw - 0.6086 * 130vw, bottom = 16.9vw - 0.5815 * 73.13vw. */
+/* Shown at every width (the old rule hid it below 768px); it scales with the screen. */
+.hero--home {
+  padding-bottom: 30.2vw;
+}
+
+.hero--home .hero-animation.theme-light-only,
+.hero--home .hero-animation.theme-dark-only {
+  display: block;
+}
+
+.hero--home .hero-animation {
+  position: absolute;
+  z-index: 0;
+  left: -30.2vw; /* node at about 55% across: the path starts near the bottom-left corner */
+  right: auto;
+  bottom: -28.89vw;
+  width: 140vw; /* the right-hand arrow tip just leaves the frame */
+  height: 78.75vw;
+}
+
+/* Homepage spacing after the product carousel, three levels like the rest of the page:
+   ~48px heading -> content, ~96px between related blocks (Services -> compliance),
+   ~150px+ between major parts (carousel -> Services).
+   In pinned mode the carousel's sticky stage already leaves white space under the last
+   product (it is centred in the screen), so Services adds none on top of it. */
+.tools-section ~ .section-services-teaser {
+  padding-top: var(--spacing-2xl);
+}
+
+.tools-section.tools-pinned ~ .section-services-teaser {
+  padding-top: 0;
+  /* The sticky stage keeps the last product centred, so the white space it leaves under
+     the last screenshot grows with screen height (about 0.5 x height - 268px). This margin
+     evens it out to about 160px between the last screenshot and the Services heading. */
+  margin-top: calc(428px - 50vh);
+  position: relative;
+  z-index: 1;
+}
+
+/* The grey Why band gets even space above and below its content. */
+@media (min-width: 768px) {
+  .section-why {
+    padding-top: var(--spacing-4xl);
+  }
+}
+
+/* "Also for compliance teams and advisors": centred again, as a short standalone
+   call-out with two buttons, set apart from the left-aligned Services grid above. */
+.section-secondary-audience,
+.section-secondary-audience .section-title {
+  text-align: center;
+}
+
+.section-secondary-audience .section-body {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-secondary-audience .section-actions {
+  justify-content: center;
+}
+
+/* "As seen in" on the light-grey band (same as the tools header), with even space
+   above and below; dark grey in dark mode, mirroring light mode. */
+.section-press {
+  background-color: #F4F4F4;
+}
+
+[data-theme="dark"] .section-press {
+  background-color: var(--surface-dark);
+}
+
+@media (min-width: 768px) {
+  .section-press {
+    padding-top: var(--spacing-4xl);
+  }
+}
+
+/* "As seen in": one-colour press logos without their boxes or white backgrounds
+   (#2A2A2A on light, #F4F4F4 on dark, separate -mono / -mono-dark files), so they sit
+   directly on the grey band. Replaces the greyscale filter and the light pills. */
+.logo-row-press .logo-item,
+[data-theme="dark"] .logo-row-press .logo-item {
+  background: none;
+  padding: 0;
+}
+
+.logo-row-press .logo-item img,
+.logo-row-press .logo-item img:hover,
+[data-theme="dark"] .logo-row-press .logo-item img,
+[data-theme="dark"] .logo-row-press .logo-item img:hover {
+  filter: none;
+  max-height: 32px;
+  max-width: 130px;
+}
+
+.logo-row-press .logo-item img {
+  opacity: 0.75;
+  transition: opacity var(--duration-base) var(--easing-default);
+}
+
+.logo-row-press .logo-item img:hover {
+  opacity: 1;
+}
+
+/* Tighter gaps so all eight press logos fit on one row on desktop */
+.logo-row-press {
+  gap: var(--spacing-lg) var(--spacing-xl);
+}
+
+/* Partner and customer logos stay greyscale on hover (inverting the colour versions gave
+   odd tones, e.g. CFLW). Hover only brings them to full strength. Each rule keeps the
+   same filter as its resting state, minus nothing but the opacity change. */
+.partner-logo:hover,
+.logo-item img:hover {
+  filter: grayscale(100%);
+}
+
+.section-dark .partner-logo:hover,
+.section-dark .logo-item img:hover,
+[data-theme="dark"] .partner-logo:hover,
+[data-theme="dark"] .logo-item img:hover {
+  filter: grayscale(100%) invert(1) brightness(1.5);
+}
+
+/* Trust strip: in light mode it is the dark block (inverted logos); in dark mode it is the
+   light block (logos as on white). */
+.section-trust .partner-logo:hover {
+  filter: grayscale(100%) invert(1) brightness(1.5);
+}
+
+[data-theme="dark"] .section-trust .partner-logo:hover {
+  filter: grayscale(100%);
+}
+
+.partner-logo:hover,
+.logo-item img:hover,
+.section-trust .partner-logo:hover {
+  opacity: 1;
+}
+
+/* Press logos are already one colour, without filters */
+.logo-row-press .logo-item img:hover,
+[data-theme="dark"] .logo-row-press .logo-item img:hover {
+  filter: none;
 }

@@ -1,19 +1,19 @@
 international:
   - name: Infosecurity Magazine
-    logo: images/press/infosecurity-magazine.png
+    logo: images/press/infosecurity-magazine-mono.png
   - name: CyberNews
-    logo: images/press/cybernews.png
+    logo: images/press/cybernews-mono.png
   - name: Security Affairs
-    logo: images/press/security-affairs.png
+    logo: images/press/security-affairs-mono.png
 
 dach:
   - name: DerStandard
-    logo: images/press/der-standard.png
+    logo: images/press/der-standard-mono.png
   - name: ORF
-    logo: images/press/orf.png
+    logo: images/press/orf-mono.png
   - name: Kronen Zeitung
-    logo: images/press/kronen-zeitung.png
+    logo: images/press/kronen-zeitung-mono.png
   - name: brutkasten
-    logo: images/press/brutkasten_logo.png
+    logo: images/press/brutkasten_logo-mono.png
   - name: Trending Topics
-    logo: images/press/trending-topics.png
+    logo: images/press/trending-topics-mono.png
