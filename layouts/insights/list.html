@@ -32,31 +32,7 @@
     {{ if .RegularPagesRecursive }}
     <div class="grid grid-3 post-grid">
       {{ range after 1 .RegularPagesRecursive.ByDate.Reverse }}
-      {{ $object_fit := .Params.object_fit | default "cover" }}
-      <article class="card post-card">
-        <div class="post-card-image">
-          {{ with .Params.image }}
-          <img src="{{ . | relURL }}" alt="" loading="lazy" style="--post-image-object-fit: {{ $object_fit }};">
-          {{ else }}
-          <div class="post-card-image-placeholder" aria-hidden="true"></div>
-          {{ end }}
-        </div>
-        <div class="post-card-body">
-          <div class="post-card-meta">
-            <span class="post-card-kind">{{ if eq .Params.posttype "news" }}News{{ else if eq .Params.posttype "case-study" }}Case Study{{ else if eq .Params.posttype "tech-deep-dive" }}Tech Deep Dive{{ else }}Insight{{ end }}</span>
-            <time class="post-card-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-          </div>
-          <h3 class="post-card-title">
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          </h3>
-          {{ with .Description }}
-          <p class="post-card-summary">{{ . }}</p>
-          {{ else }}
-          <p class="post-card-summary">{{ .Summary | truncate 140 }}</p>
-          {{ end }}
-          <span class="post-card-link" aria-hidden="true">Read more</span>
-        </div>
-      </article>
+      {{ partial "post-card.html" . }}
       {{ end }}
     </div>
     {{ else }}
