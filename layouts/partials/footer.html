@@ -7,9 +7,13 @@
       <p class="footer-tagline">{{ .Site.Params.tagline }}</p>
     </div>
 
+    {{/* Newsletter sign-up is switched off for now. To bring it back, set
+         newsletter = true under [params] in hugo.toml. */}}
+    {{ if .Site.Params.newsletter }}
     <div class="footer-col footer-newsletter">
       {{ partial "newsletter.html" . }}
     </div>
+    {{ end }}
 
     <div class="footer-col footer-links">
       <h3 class="footer-heading">Quick Links</h3>

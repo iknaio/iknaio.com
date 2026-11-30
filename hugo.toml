@@ -17,6 +17,8 @@ disableKinds = ["taxonomy", "term"]
   linkedin = "https://www.linkedin.com/company/iknaio-cryptoasset-analytics-gmbh"
   youtube = "https://www.youtube.com/@IknaioCryptoassetAnalytics"
   odoo_form = "https://iknaio.odoo.com/free"
+  # Newsletter sign-up in the footer (Brevo form). false = hidden; set true to show it again.
+  newsletter = false
 
   [params.lightbox]
     navEnabled = false
