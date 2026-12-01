@@ -536,11 +536,14 @@ hr {
 }
 
 .nav-logo img {
-  width: 180px;
-  height: 37px;
-  /* The wordmark sits low in the SVG canvas (y 44.8-149.3 of 152); lift the
+  /* The SVG has a 4-unit transparent margin on every side (viewBox -4 -4 730 160), so
+     Firefox's pixel rounding can't shave off the icon's edge. 39px tall keeps the logo
+     itself at its previous 37px. */
+  width: auto;
+  height: 39px;
+  /* The wordmark sits low in the SVG canvas (y 48.8-153.3 of 160); lift the
      rendered image so the wordmark, not the canvas, is centered in the bar. */
-  transform: translateY(-13.85%);
+  transform: translateY(-13.3%);
 }
 /* nav-menu: mobile-first (hidden), flex on desktop */
 .nav-menu {
@@ -775,8 +778,8 @@ hr {
 /* Small phones: shrink logo so it and the hamburger toggle fit comfortably. */
 @media (max-width: 479px) {
   .nav-logo img {
-    width: 140px;
-    height: auto;
+    width: auto;
+    height: 31px;
   }
 }
 
@@ -1838,7 +1841,7 @@ hr {
 }
 
 .footer-logo img {
-  height: 40px;
+  height: 42px; /* 40px logo + the SVG's transparent margin */
   width: auto;
 }
 
