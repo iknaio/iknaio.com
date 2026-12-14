@@ -13,6 +13,10 @@ research:
     logo: images/partners/ait-black.png
   - name: TNO
     logo: images/partners/tno.png
+  - name: University of Bayreuth
+    logo: images/partners/ubt.png
+  - name: Fraunhofer FIT
+    logo: images/partners/fraunhofer-fit.png
 
 resellers:
   - name: CFLW Cyber Strategies
@@ -27,3 +31,5 @@ funding:
     logo: images/partners/bmk.png
   - name: FFG
     logo: images/partners/ffg.png
+  - name: VolkswagenStiftung
+    logo: images/partners/vwst-black.png
