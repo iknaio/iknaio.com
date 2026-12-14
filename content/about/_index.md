@@ -45,6 +45,18 @@ values:
       body: "EU-hosted infrastructure. No non-EU subpoena risk. GDPR-compliant. Data stays in Europe."
       icon: "collaboration"
 
+research:
+  title: "Funded Research"
+  body: |
+    How can law enforcement use AI in a way that is fair and holds up legally? In the research project [FAIRLEA](https://fairlea.de/en/) (Fair AI Research for Law Enforcement Agencies), we study this question using cryptoasset forensics as a case study. It looks at how AI-based tools can meet both the needs of investigators and the requirements of German and European law.
+
+    We run the project together with the [University of Bayreuth](https://www.uni-bayreuth.de/en/press-release/vw-foundation-funding-bayreuth). Our part is to examine how AI models can be integrated into cryptoasset analysis tools, from a forensic and a technical point of view. The Bavarian Central Office for the Prosecution of Cybercrime (ZCB) is an associated partner. FAIRLEA runs from June 2025 to May 2029.
+  funder:
+    credit: "Funded by Volkswagen Foundation"
+    name: "VolkswagenStiftung"
+    logo: "images/partners/vwst.png"
+    url: "https://www.volkswagenstiftung.de/en"
+
 contact:
   title: "Let's talk"
   subtitle: "Tell us what you're working on and we'll find the right tools for it."

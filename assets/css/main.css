@@ -3752,6 +3752,29 @@ hr {
   margin: 0 0 var(--spacing-md);
 }
 
+/* Funder credit (about page). The logo is the funder's own file per theme, protection zone
+   included: no greyscale or invert filters here. */
+.about-funder {
+  margin-top: var(--spacing-xl);
+}
+
+.about-funder-credit {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.about-funder-link {
+  display: inline-block;
+}
+
+.about-funder-logo {
+  display: block;
+  width: 274px;
+  max-width: 100%;
+  height: auto;
+}
+
 .team-grid {
   display: grid;
   grid-template-columns: 1fr;

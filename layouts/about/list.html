@@ -65,6 +65,23 @@
 </section>
 {{ end }}
 
+{{/* funded research */}}
+{{ with .Params.research }}
+<div class="section-divider" aria-hidden="true"></div>
+<section class="section section-about-research" aria-labelledby="about-research-heading">
+  <div class="container about-security-inner">
+    <h2 id="about-research-heading" class="about-security-title">{{ .title }}</h2>
+    {{ with .body }}<div class="about-security-body">{{ . | markdownify }}</div>{{ end }}
+    {{ with .funder }}
+    <div class="about-funder">
+      <p class="about-funder-credit">{{ .credit }}</p>
+      <a class="about-funder-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ partial "themed-img.html" (dict "src" .logo "class" "about-funder-logo" "alt" .name "attrs" `width="548" height="178" loading="lazy"`) }}</a>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
 {{/* contact CTA (dark) */}}
 {{ with .Params.contact }}
 <section class="section section-about-contact section-dark" aria-labelledby="about-contact-heading">
