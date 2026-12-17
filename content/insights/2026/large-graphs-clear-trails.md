@@ -95,7 +95,7 @@ Circle's CCTP, on top of THORChain and Symbiosis.
 
 <figure class="figure-center"><img src="/images/insights/large-graphs-clear-trails/figure-3-bridge.png" alt="A deBridge transfer in Pathfinder: 299.64k USDC leave an address on BNB Smart Chain and 299.40k USDC arrive at the same address on Ethereum, drawn as one bridge" loading="lazy"><figcaption>Figure 3: A deBridge transfer from BNB Smart Chain to Ethereum, drawn as one bridge.</figcaption></figure>
 
-## More in this release
+## More in 26.11 and 26.12
 
 - **Multi-selection panel:** selecting several addresses or transactions
   shows the value that moved into, out of and within the selection, and the
@@ -104,14 +104,15 @@ Circle's CCTP, on top of THORChain and Symbiosis.
   addresses and transactions on the graph light up.
 - **Actor profiles:** a click on an actor's name opens its profile, with
   websites, jurisdictions and a list of its tagged addresses.
-- **More tagged addresses:** 13.2 million in this release and 28.9 million in
-  the one before, most of them exchange deposit addresses.
+- **More tagged addresses:** 13.2 million in 26.12 and 28.5 million in
+  26.11, most of them exchange deposit addresses.
 - **More swaps on Ethereum:** PancakeSwap v3, 0x, 1inch limit orders and
   UniswapX are now recognised.
 - **Expanding stops at CoinJoins and services:** expanding the graph no longer
   continues through a mixing transaction or an address that pools funds, such
   as an exchange.
-- **Light and dark mode:** the dashboard follows the system setting.
+- **Light and dark mode:** the dashboard follows the system setting, or
+  stays light or dark as picked in the settings.
 
 ## Getting access
 
