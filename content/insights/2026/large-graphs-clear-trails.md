@@ -28,9 +28,8 @@ bridge protocols** to the other blockchain.
 
 The filter icon in the toolbar opens three filters:
 
-- **Tiny transfers** hides transfers below 10 USD, or 10 in the currency set
-  in the dashboard (EUR, for example). The limit can be changed and is
-  remembered.
+- **Tiny transfers** hides transfers below a configurable value, for example
+  10 USD or 10 EUR. The limit is remembered.
 - **Time** keeps any time, one day or a date range. The range can be typed or
   picked on an activity strip that shows the transfers per day: a click on a
   bar picks its day, a drag picks a period, and the start and end of a period
